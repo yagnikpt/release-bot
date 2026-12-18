@@ -5,7 +5,7 @@ A lightweight Cloudflare Worker that subscribes to a YouTube channel via Google'
 ## How it works
 
 - **Webhook verification (`GET /webhook`)** — Validates `hub.topic` against `YOUTUBE_CHANNEL_ID` and echoes `hub.challenge`.
-- **Upload notifications (`POST /webhook`)** — Parses incoming Atom XML notifications, ignores entries published more than 14 days ago, deduplicates video IDs in Cloudflare KV (`SEEN_VIDEOS`, 30-day TTL), and sends a rich embed to Discord and a thumbnail card to Telegram.
+- **Upload notifications (`POST /webhook`)** — Parses incoming Atom XML notifications, ignores entries published more than 7 days ago, deduplicates video IDs in Cloudflare KV (`SEEN_VIDEOS`, 30-day TTL), and sends a rich embed to Discord and a thumbnail card to Telegram.
 - **Lease renewal (`scheduled`)** — A daily Cron Trigger (`0 0 * * *`) renews the 5-day PubSubHubbub subscription automatically.
 
 ## Configuration
